@@ -1,0 +1,77 @@
+Welcome to the ceda-fbs wiki!
+
+# Simple JSON queries
+
+Listed below is a series of simple JSON queries
+
+## 1. Query everything
+----
+POST _search
+{
+    "size": 20, 
+   "query": {
+      "match_all": {}
+   }
+}
+----
+
+## 2.
+----
+POST _search
+{
+   "query": {
+      "query_string": {
+         "query": "SCI_NL__1PWDPA20100911_194148_000060212092_00472_44614_2837.N1.gz",
+         "fields": ["info.name"]
+      }
+   }
+}
+----
+
+## 3.
+----
+POST _search
+{
+   "query": {
+      "constant_score": {
+         "filter": {
+            "term": {
+               "info.type": "gz"
+            }
+         }
+      }
+   }
+}
+----
+
+## 4.
+----
+POST _search
+{
+   "query": {
+      "constant_score": {
+         "filter": {
+            "term": {
+               "info.directory": "/neodc/sciamachy/data/l1b/v7-04/2010/09/11"
+            }
+         }
+      }
+   }
+}
+----
+
+## 5.
+----
+POST _search
+{
+   "query": {
+      "constant_score": {
+         "filter": {
+            "term": {
+               "info.type": "nc"
+            }
+         }
+      }
+   }
+}
+----
