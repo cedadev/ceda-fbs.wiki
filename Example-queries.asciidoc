@@ -80,9 +80,9 @@ POST _search
 GET _count
 ----
 
-## 7. Ordered list of all unique directories that contain files matching phenomena where the value matches "humidity"
+## 7. Ordered list of all unique directories that contain files matching phenomena where the value matches "temp"
 
-First we need to find the phenomena that contain within the value field the term "humidity".
+First we need to find the phenomena that contain within the value field the term "temp".
 
 This can be done as follows:
 ----
