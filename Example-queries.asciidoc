@@ -86,7 +86,7 @@ First we need to find the phenomena that contain within the value field the term
 
 This can be done as follows:
 ----
-POST _search
+POST phenomenon/_search
 {
    "query": {
       "bool": {
@@ -108,6 +108,22 @@ POST _search
                }
             }
          ]
+      }
+   }
+}
+----
+
+This matches all values that contain the term. If a query that matches the exact value is needed then a small change must be done in the index.
+
+Then the id of the phenomenon can be extracted and another query must be used in order to find files that contain the phenomenon.
+
+i.e:
+----
+POST file/_search
+{
+   "query": {
+      "match": {
+         "info.phenomena": "4252157214292354245"
       }
    }
 }
