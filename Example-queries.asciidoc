@@ -5,6 +5,7 @@ Welcome to the ceda-fbs wiki!
 Listed below is a series of simple JSON queries
 
 ## 1. Query everything
+Note that the "size" field, which is the number of returned hits to be displayed, has been set to 20. If not used, it defaults to 10.
 ----
 POST _search
 {
