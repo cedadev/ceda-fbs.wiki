@@ -1,5 +1,3 @@
-Welcome to the ceda-fbs wiki!
-
 # Simple JSON queries
 
 Listed below is a series of simple JSON queries
@@ -75,4 +73,9 @@ POST _search
       }
    }
 }
+----
+
+## 6.
+----
+GET _count
 ----
