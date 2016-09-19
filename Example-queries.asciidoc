@@ -1,8 +1,23 @@
-# Simple JSON queries
+# Querying the Elasticsearch (ES) cluster with simple JSON queries
 
-Listed below is a series of simple JSON queries
+Elasticsearch provides its own query language called the query DSL (Domain specific language), used to build simple and more complex queries. DSL is specified using JSON request body.
 
-## 1. Query everything
+Listed below is a series of simple JSON queries, run on the ES server: jasmin-es1.ceda.ac.uk:9200/ceda_archive_level_2/. These have been executed using the *Sense* and *Head* plugins.
+
+## 1. Query the total number of items in the ES cluster
+----
+GET _count
+----
+This query doesn't require a body. In fact, browsers do not support *GET* requests with a body (and they will be executed as a *POST*).
+
+## 2. Query all the items in the ES cluster
+----
+GET _search
+----
+This query doesn't require a body.
+
+
+## 3. Query everything
 Note that the "size" field, which is the number of returned hits to be displayed, has been set to 20. If not used, it defaults to 10.
 ----
 POST _search
@@ -14,7 +29,8 @@ POST _search
 }
 ----
 
-## 2.
+## 4. Query a specific filename
+Let's search for a single (chosen at random) filename "SCI_NL__1PWDPA20100911_194148_000060212092_00472_44614_2837.N1.gz"
 ----
 POST _search
 {
@@ -26,8 +42,15 @@ POST _search
    }
 }
 ----
+We get an interesting result: 2 hits. How can that be? Turns out the same file is in 2 directories;
 
-## 3.
+* /*badc*/sciamachy/data/l1b/v7-04/2010/09/11
+* /*neodc*/sciamachy/data/l1b/v7-04/2010/09/11
+
+So we have a duplication issue. However, the important thing here is that we are searching for “info.name”.
+
+
+## 5. Filter specific file type (extension)
 ----
 POST _search
 {
@@ -42,8 +65,9 @@ POST _search
    }
 }
 ----
+Returns 94980 hits. This is correct, because I grepped the file list contents of the /datasets/test/ directory with “.gz”, and got the same number. NOTE: Sense returns 0 hits for “.gz”. Weird, eh?
 
-## 4.
+## 6. List the contents of a directory
 ----
 POST _search
 {
@@ -58,8 +82,14 @@ POST _search
    }
 }
 ----
+Got 14 hits. This directory does indeed contain 14 files. That’s nice, but these are all zipped files and contain no phenomena data.
 
-## 5.
+Let’s instead look for some “.nc” files, hopefully they’ll have some phenomena.
+
+## 7. Query all ".nc" files
+
+*Note:* When executing a filtered query, the filter is executed before the query.
+
 ----
 POST _search
 {
@@ -74,13 +104,10 @@ POST _search
    }
 }
 ----
+Got 36978 hits.
 
-## 6.
-----
-GET _count
-----
 
-## 7. Ordered list of all unique directories that contain files matching phenomena where the value matches "temp"
+## 8. Ordered list of all unique directories that contain files matching phenomena where the value matches "temp"
 
 First we need to find the phenomena that contain within the value field the term "temp".
 
