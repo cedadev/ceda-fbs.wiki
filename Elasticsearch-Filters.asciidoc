@@ -1,0 +1,66 @@
+# Elasticsearch Filters
+
+## Boolean filter
+The "bool" filter is used to combine other filters, and is composed of three sections;
+
+----
+{
+   "bool" : {
+      "must" :     [],
+      "should" :   [],
+      "must_not" : [],
+   }
+}
+----
+
+* “must” clause is equivalent of && (Logical AND) operator
+* “should” clause is equivalent of || (Logical OR) operator
+* “must_not” clause is equivalent of ! (Logical NOT) operator
+
+The “must”, “should”, and “must_not” sections are optional, and you can use any one/two/three sections. Each section can contain more than one filter.
+
+### An example (from http://self-learning-java-tutorial.blogspot.co.uk/2015/11/elasticsearch-bool-filter.html)
+Get documents where employee hobbies include "movies", their id is not 765 and they are not from Karnataka.
+----
+GET /organization/employee/_search
+{
+  "query":{
+    "filtered": {
+      "filter": {
+        "bool": {
+          "must" : {
+            "term" : {"hobbies" : "movies"}
+          },
+          "must_not": [
+            {"term" : {"id" : "765"}},
+            {"term" : {"address.state" : "Karnataka"}}
+          ]
+        }
+      }
+    }
+  }
+}
+----
+
+## Range filter
+Range filter is used to perform operations like greater than (>), less than (<), greater than or equal to (>=) and less than or equal to (<=).
+
+### An example (from http://self-learning-java-tutorial.blogspot.co.uk/2015/11/elasticsearch-range-filter.html)
+Get all employees whose ids are between 10 and 20.
+----
+GET /organization/employee/_search
+{
+  "query": {
+    "filtered": {
+      "filter": {
+        "range": {
+          "id": {
+            "gte": 10,
+            "lte": 20
+          }
+        }
+      }
+    }
+  }
+}
+----
